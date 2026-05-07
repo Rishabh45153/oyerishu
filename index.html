@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Prompt Gallery</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f0f0f;
+      color:white;
+      padding:20px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .header h1{
+      font-size:40px;
+      color:#ffffff;
+      margin-bottom:10px;
+    }
+
+    .header p{
+      color:#bbbbbb;
+    }
+
+    .image-box{
+      width:100%;
+      overflow:hidden;
+      border-radius:20px;
+      margin-bottom:25px;
+      box-shadow:0 0 20px rgba(255,255,255,0.1);
+    }
+
+    .image-box img{
+      width:100%;
+      display:block;
+    }
+
+    .details{
+      background:#181818;
+      padding:25px;
+      border-radius:20px;
+      margin-bottom:25px;
+    }
+
+    .details h2{
+      margin-bottom:20px;
+      color:#00ffd0;
+      font-size:28px;
+    }
+
+    .detail-item{
+      margin-bottom:15px;
+      padding:15px;
+      background:#222;
+      border-radius:12px;
+    }
+
+    .detail-item span{
+      color:#00ffd0;
+      font-weight:bold;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .prompt-box{
+      background:#181818;
+      padding:25px;
+      border-radius:20px;
+    }
+
+    .prompt-box h2{
+      margin-bottom:20px;
+      color:#00ffd0;
+    }
+
+    textarea{
+      width:100%;
+      height:250px;
+      background:#222;
+      border:none;
+      color:white;
+      padding:20px;
+      border-radius:15px;
+      resize:none;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .copy-btn{
+      margin-top:20px;
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      background:#00ffd0;
+      color:black;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .copy-btn:hover{
+      background:white;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:40px;
+      color:#888;
+    }
+
+    @media(max-width:700px){
+      .header h1{
+        font-size:28px;
+      }
+
+      .details h2,
+      .prompt-box h2{
+        font-size:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>AI Generated Cinematic Fashion</h1>
+      <p>Complete Prompt & Camera Details</p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="image-box">
+      <img src="YOUR-IMAGE-LINK-HERE.jpg" alt="AI Photo">
+    </div>
+
+    <!-- DETAILS -->
+    <div class="details">
+
+      <h2>Photo Details</h2>
+
+      <div class="detail-item">
+        <span>Camera</span>
+        Sony A7R IV
+      </div>
+
+      <div class="detail-item">
+        <span>Lens</span>
+        85mm Portrait Lens
+      </div>
+
+      <div class="detail-item">
+        <span>Angle</span>
+        Low Angle Cinematic Shot
+      </div>
+
+      <div class="detail-item">
+        <span>Lighting</span>
+        Golden Hour Natural Lighting
+      </div>
+
+      <div class="detail-item">
+        <span>Color Tone</span>
+        Warm Tropical Orange & Green
+      </div>
+
+      <div class="detail-item">
+        <span>Background</span>
+        Tropical Leaves & Luxury Resort
+      </div>
+
+      <div class="detail-item">
+        <span>Style</span>
+        Ultra Realistic Cinematic Fashion
+      </div>
+
+      <div class="detail-item">
+        <span>Resolution</span>
+        4K Ultra HD
+      </div>
+
+    </div>
+
+    <!-- PROMPT -->
+    <div class="prompt-box">
+
+      <h2>AI Prompt</h2>
+
+      <textarea id="prompt" readonly>
+Ultra realistic cinematic tropical fashion portrait of a beautiful model standing in luxury resort environment, warm golden sunlight, tropical leaves background, shallow depth of field, luxury aesthetic, ultra detailed skin texture, orange and green cinematic color grading, soft shadows, DSLR quality, Sony A7R IV, 85mm lens, low angle shot, realistic fashion photography, ultra sharp focus, editorial magazine style, 4K, highly detailed.
+      </textarea>
+
+      <button class="copy-btn" onclick="copyPrompt()">
+        Copy Prompt
+      </button>
+
+    </div>
+
+    <div class="footer">
+      Made By Rishabh
+    </div>
+
+  </div>
+
+  <script>
+    function copyPrompt() {
+
+      const promptText = document.getElementById("prompt");
+
+      promptText.select();
+      promptText.setSelectionRange(0, 99999);
+
+      navigator.clipboard.writeText(promptText.value);
+
+      alert("Prompt Copied!");
+    }
+  </script>
+
+</body>
+</html>
